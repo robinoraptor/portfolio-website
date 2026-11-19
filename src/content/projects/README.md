@@ -1,0 +1,64 @@
+# Projects
+
+Every project is one folder here. The page finds it by itself: **a new project is
+a copied folder, nothing else.** (Folders starting with `_` are ignored.)
+
+```
+projects/
+  _template/        copy this to start a new project
+  my-project/
+    project.md      what is the same in every language
+    en.md           English texts
+    de.md           German texts
+    cover.webp      the pictures (and an optional 3D model) of the project
+    ...
+```
+
+## Add a project
+
+1. Copy `_template/` and rename the copy (the folder name is only for you).
+2. Put the pictures into the folder.
+3. Fill in `project.md`, `en.md` and `de.md`. Keep English and German in step.
+4. Save. The page reloads, and the project is there.
+
+Delete a project by deleting its folder. The `example-…` folders are placeholders.
+
+## project.md (same for every language)
+
+| key | what it is |
+| --- | --- |
+| `category` | `hardware` or `research` (or anything; the label is in `en/projects.md`) |
+| `order` | a number, smaller comes first |
+| `featured` | `true`: shown right away. Everything else is behind "Show all projects". |
+| `year` | shown on the card |
+| `cover` | file name of the picture on the card |
+| `coverLight` | optional: a different picture for light mode (`cover` is then used for dark mode) |
+| `card` | how the picture sits on the card: `imageWidth` (px), `imagePosition` (`flow` under the name, `bottom` hanging out of the bottom edge, `center` centered in the card below the name), `imageOffset` (`x` and `y` in px, to nudge a picture whose object is not in the middle of its canvas), `fadeBottom` (`true`/`false`) and `background` and `backgroundLight` (a color such as `"#1a1a1a"`: for a picture with its own plain background instead of a transparent one, the card takes that color in the dark / light theme, so no rectangle shows) |
+| `soon` | `true`: "Coming soon" badge, the card cannot be opened |
+| `links` | list of `type` + `url` (e.g. `github`, `paper`); the label is in `en.md` / `de.md` |
+| `tools` | list of tools and technologies. Each is a name (`- KiCad`) or, to add a logo and a link, `name` + `icon` (an SVG file in the project folder or in `src/content/tools/`) + `url` (the tool's homepage: the chip becomes a link) + `mono: true` (draw the icon in the text color; for one-color logos). What is missing is taken from the shared list `src/content/tools/tools.md`, where tools used in several projects are defined once. |
+| `radar` | optional: the profile of the work as a radar chart. One value per field, from `0` (not involved) to `4` (main focus): `research` (studies, evaluation), `interaction` (concept, UX, how it is used), `design` (the look: graphics, form, visual language), `software` (code, firmware, apps), `electronics` (circuits, sensors, PCBs), `mechanics` (CAD, enclosure, fabrication). The fields and their names are in `en/projects.md` and `de/projects.md` (`radar:`). Use the same scale in every project: the grey shape behind is the average of all projects that have a `radar`. |
+| `gallery` | list of `file` + `size` (`small`, `wide`, `tall`, `large`) for the picture grid in the project's window |
+| `model` | optional: file name of a 3D model |
+| `modelView` | optional: how the model is first seen: `elevation` (degrees above the horizon, default `auto`: a flat object such as a keyboard is seen from higher up, a tall one from nearly level) and `azimuth` (degrees around the model, 0 = from the front). The model is always scaled to fill the container, whatever its size. |
+
+On the page, featured projects come first (by `order`), the others follow.
+
+## en.md / de.md (one per language)
+
+The YAML block holds the short texts: `title`, `summary` (the line on the card),
+`coverAlt` (describes the cover for screen readers), `links` (label per link
+type) and `gallery` (one description per gallery picture, in the same order).
+
+Below it is the case study. Text before the first `## ` heading is the
+introduction; every `## Heading` starts a numbered section. The template has five:
+**Problem** (the brief and the limits), **Approach** (why this strategy, what you
+taught yourself), **Setbacks** (what did not go well and how it was overcome),
+**Result** (something measurable) and **Learnt** (what it changed for you); the
+questions are in comments (`<!-- -->`) that are not shown. Rename, remove or add
+sections as you like, but leave a blank line after each heading. There is no section
+for the tools: they are the chips under the title (`tools` in `project.md`). The
+links come at the very end.
+
+While developing, the browser console warns when something is missing (a file, a
+title, a language).

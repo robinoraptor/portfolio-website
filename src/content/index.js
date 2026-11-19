@@ -1,4 +1,4 @@
-import { load } from 'js-yaml'
+import { parse } from './parse'
 
 // All the texts on the site live in Markdown files in this folder (see
 // README.md next to this file for how to edit them):
@@ -14,25 +14,17 @@ import { load } from 'js-yaml'
 // section, e.g. en/about.md -> t.about, with its text as `paragraphs` (a list,
 // one entry per paragraph) and `text` (all of it as one string).
 //
-// Vite bundles the files with the page and reloads it when one changes.
+// The projects have their own folder and loader (projects.js, see
+// projects/README.md). Vite bundles the files with the page and reloads it when one
+// changes.
 
 export const LANGUAGES = ['en', 'de']
 
-const files = import.meta.glob(['./**/*.md', '!./README.md'], {
+const files = import.meta.glob(['./**/*.md', '!./README.md', '!./projects/**', '!./tools/**'], {
   query: '?raw',
   import: 'default',
   eager: true,
 })
-
-function parse(raw) {
-  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)([\s\S]*)$/)
-  const data = match ? (load(match[1]) ?? {}) : {}
-  const body = (match ? match[2] : raw).replace(/<!--[\s\S]*?-->/g, '').trim()
-  const paragraphs = body
-    ? body.split(/\r?\n\s*\r?\n/).map((paragraph) => paragraph.replace(/\s*\r?\n\s*/g, ' ').trim())
-    : []
-  return { data, paragraphs }
-}
 
 function buildLanguage(language) {
   const result = {}

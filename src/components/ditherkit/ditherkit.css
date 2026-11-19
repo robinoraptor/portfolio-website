@@ -1,0 +1,101 @@
+/* Styles for the dither charts (the originals use Tailwind classes). The colors come
+   from the site's tokens, so the charts follow light and dark mode. */
+
+.dk-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.dk-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+}
+
+.dk-canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* The radar frame: rings, spokes and the axis labels. */
+.dk-ring {
+  stroke: color-mix(in srgb, var(--color-text) 16%, transparent);
+}
+
+.dk-ring .dk-spoke-hot {
+  stroke: var(--color-text);
+}
+
+.dk-labels {
+  font-family: var(--font-accent);
+  font-size: 9px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.dk-label {
+  fill: color-mix(in srgb, var(--color-text) 60%, transparent);
+}
+
+.dk-label-hot {
+  fill: var(--color-text);
+}
+
+/* The tooltip that follows the pointer. */
+.dk-tooltip {
+  position: absolute;
+  z-index: 10;
+  width: max-content;
+  white-space: nowrap;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+  border-radius: 0.5rem;
+  background-color: var(--color-bg);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  pointer-events: none;
+}
+
+.dk-tooltip-frosted {
+  background-color: color-mix(in srgb, var(--color-bg) 70%, transparent);
+  backdrop-filter: blur(4px);
+}
+
+.dk-tooltip-heading {
+  margin-bottom: 0.15rem;
+  font-family: var(--font-accent);
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+}
+
+.dk-tooltip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.dk-tooltip-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text);
+}
+
+.dk-tooltip-swatch {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 1px;
+}
+
+.dk-tooltip-name {
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+}
+
+.dk-tooltip-value {
+  margin-left: auto;
+  padding-left: 0.5rem;
+}

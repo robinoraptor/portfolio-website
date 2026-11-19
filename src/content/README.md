@@ -9,6 +9,8 @@ src/content/
   en/ui.md         navigation, buttons, footer, screen-reader texts
   en/hero.md       the hero: picture description, scroll hint, intro text
   en/about.md      the About section
+  en/projects.md   the Projects section's own texts (intro, buttons, category labels)
+  projects/…       the projects themselves: one folder each (see projects/README.md)
   de/…             the same files in German
 ```
 
@@ -44,7 +46,9 @@ A blank line starts a new paragraph.
   (in the order of the ring; the pictures are in
   `src/assets/images/about/thoughts/`).
 - **Set your email or LinkedIn:** `links:` in `site.md`.
-- **Add a new part of the page (e.g. Projects):** add `en/projects.md` and
+- **Add a project:** copy `projects/_template/`, fill in the three files, add the
+  pictures (`projects/README.md` explains every key). Nothing else.
+- **Add a new part of the page:** add `en/projects.md` and
   `de/projects.md`. Its keys then arrive in the component as `t.projects` (the
   paragraphs as `t.projects.paragraphs`); the component that shows it is code,
   so ask for that once and the texts stay editable here.

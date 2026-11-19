@@ -1,0 +1,338 @@
+.article {
+  --rule: color-mix(in srgb, var(--color-text) 12%, transparent);
+  container: article / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  /* Room for the close button at the top right, and some air at the end. */
+  padding-block: var(--space-4) var(--space-6);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+/* Category and year: small pills in the accent font. */
+.pill {
+  padding: 0.35em 0.75em;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.summary {
+  margin: 0;
+  max-width: 34rem;
+  font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.text {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+  color: color-mix(in srgb, var(--color-text) 85%, transparent);
+}
+
+.links,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The links, at the very end, under a rule of their own. */
+.links {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.55rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+  border-radius: 999px;
+  color: var(--color-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.link:hover,
+.link:focus-visible {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent);
+  color: #161616;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.icon {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  background-color: currentColor;
+  -webkit-mask-image: var(--icon);
+  mask-image: var(--icon);
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+
+/* Tools and radar chart share one block between two rules: stacked on narrow
+   columns, side by side once the column is wide enough (a container query on the
+   article, so it follows the real width of the window half, not the screen). */
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--rule);
+}
+
+.tools {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+@container article (min-width: 34rem) {
+  .profile {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    align-items: center;
+    gap: var(--space-5);
+  }
+
+  .tools {
+    align-self: start;
+  }
+}
+
+.label {
+  margin: 0;
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 60%, transparent);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 0.5rem;
+  background-color: color-mix(in srgb, var(--color-text) 8%, transparent);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* A tool with a homepage is a link. */
+.chipLink {
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.chipLink:hover,
+.chipLink:focus-visible {
+  background-color: var(--color-accent);
+  color: #161616;
+}
+
+.chipLink:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 2px;
+}
+
+/* The tool's logo: an SVG file shown as it is (its own colors) ... */
+.toolIcon {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  background: var(--icon) center / contain no-repeat;
+}
+
+/* ... or, with `mono: true`, as a shape in the text color. */
+.toolIconMono {
+  background: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+/* The pictures: a grid of four columns in which the tiles are one, two or four
+   columns wide and two or four rows tall; they pack together without gaps. */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 4.5rem;
+  grid-auto-flow: dense;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background-color: color-mix(in srgb, var(--color-text) 6%, transparent);
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.small {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.wide {
+  grid-column: span 4;
+  grid-row: span 2;
+}
+
+.tall {
+  grid-column: span 2;
+  grid-row: span 4;
+}
+
+.large {
+  grid-column: span 4;
+  grid-row: span 4;
+}
+
+/* The case study: numbered sections, each under a rule. */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.number {
+  font-family: var(--font-accent);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--color-accent);
+}
+
+/* The radar chart: a heading, the chart, the legend and a line on the scale. */
+.radar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.chart {
+  width: 100%;
+  max-width: 26rem;
+  aspect-ratio: 26 / 21;
+  margin-inline: auto;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 1px;
+}
+
+.swatchProject {
+  background-color: var(--color-accent);
+}
+
+.swatchAverage {
+  background-color: color-mix(in srgb, var(--color-text) 40%, transparent);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
