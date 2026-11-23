@@ -1,7 +1,7 @@
 ---
 title: Beispielprojekt vier
-summary: Ein Platzhalter. Dieser kurze Text erscheint beim Überfahren der Karte; ersetze ihn in der de.md dieses Projekts.
-coverAlt: Eine einfache Platzhalter-Illustration
+summary: Ein Platzhalter. Dieser kurze Text erscheint auf der Karte; ersetze ihn in der de.md dieses Projekts.
+coverAlt: Rendering eines kleinen Roboterkopfs mit zwei Augen und Augenbrauen
 links:
   github: Code auf GitHub
 gallery:

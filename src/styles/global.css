@@ -93,15 +93,17 @@ button {
    useLenis.js), so both stay consistent from one rule.
    -------------------------------------------------------------------------- */
 
-#hero,
-#projects {
+#hero {
   scroll-margin-top: var(--header-height);
 }
 
 /* About starts with a full-bleed portrait that fills the whole screen under the
    transparent header, so the jump lands exactly on its top: any offset would leave
-   a strip of the hero (and its scroll hint) visible above it. */
-#about {
+   a strip of the hero (and its scroll hint) visible above it. Projects is one screen of
+   its own, with the room for the header in its own top padding, so the jump lands
+   exactly on its top, too. */
+#about,
+#projects {
   scroll-margin-top: 0;
 }
 

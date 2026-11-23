@@ -1,0 +1,331 @@
+/* The pile of project folders. Each card is a slot with two parts: a tab on top and the
+   rectangle ("body") under it. The slots lie almost on top of each other (each one a few
+   pixels higher than the one in front of it), so only the tabs and a thin strip of the
+   cards behind show. The slots are moved by useCardStack.js (transform and z-index),
+   which also sets --dim (how much darker a card at the back is). ProjectStack.jsx sets
+   --cols (the number of tabs a row is divided into, animated), --tab-h (the height of a row of tabs) and --reserve (the room
+   above the front card for the cards behind it) on the stack. */
+
+/* The card's color, registered so that it fades when a card comes to the front or goes
+   back (the tab's and the rectangle's backgrounds follow it). */
+@property --fill {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* Where a tab is in the row (0 = first): ProjectStack.jsx sets it on the slot when the shown
+   projects change, and the tabs glide to their new places (with the easing of the tab widths). */
+@property --col {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.stack {
+  --tab-r: 0.9rem;
+  --card-r: 1.5rem;
+  /* The tabs share the whole width between them (the first is flush with the left edge, the
+     last with the right edge), with a few pixels between neighbours. Where a tab is in the
+     row is --col (0 = first). */
+  --tab-gap: 4px;
+  --tab-w: calc((100% - (var(--cols) - 1) * var(--tab-gap)) / var(--cols));
+  --tab-step: calc(var(--tab-w) + var(--tab-gap));
+  --line: color-mix(in srgb, var(--color-text) 16%, transparent);
+  /* The card in front has the page's background color; the others are a little darker
+     (and darker still, the further back, by --dim). */
+  --front: var(--color-bg);
+  --back: color-mix(in srgb, var(--color-bg), black 8%);
+
+  position: relative;
+  /* A tenth shorter than the room there is. */
+  height: 90%;
+  /* So that the side layout can measure the stack's height in cqh (see .side). */
+  container-type: size;
+}
+
+[data-theme='dark'] .stack {
+  --back: color-mix(in srgb, var(--color-bg), black 35%);
+}
+
+/* On phones the tabs are at the right side of the rectangle, one below the other: each as
+   high as its share of the rectangle's height (the first flush with the top, the last with
+   the bottom), and the cards behind show a strip to the right of the front card (see
+   useCardStack.js: `vertical`). It is the same layout turned by a quarter, measured in cqh
+   (the stack's height) because the radii of the rectangle need lengths, not percentages. */
+.side {
+  --tab-len: calc((100cqh - (var(--cols) - 1) * var(--tab-gap)) / var(--cols));
+  --tab-pitch: calc(var(--tab-len) + var(--tab-gap));
+}
+
+/* The room for the pile under the heading. */
+.area {
+  flex: 1;
+  min-height: 0;
+}
+
+.slot {
+  --fill: var(--back);
+
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  /* The front card is the lowest one, its top is --reserve down. */
+  height: calc(100% - var(--reserve, 0px));
+  /* Only the tab and the rectangle take clicks: the slot's own box also covers the tabs of
+     the cards behind. */
+  pointer-events: none;
+  transition:
+    --fill 0.35s ease,
+    --col 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+  filter: brightness(calc(1 - var(--dim, 0)));
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  will-change: transform;
+}
+
+.slot[data-front] {
+  --fill: var(--front);
+}
+
+.slot[data-front]:has(.body:hover) {
+  --line: color-mix(in srgb, var(--color-text) 30%, transparent);
+}
+
+/* The tab: rounded at the top, open at the bottom where it runs into the rectangle with
+   no curve (it covers the rectangle's top border for one pixel). */
+.tab {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: calc(var(--col) * var(--tab-step));
+  width: var(--tab-w);
+  height: calc(var(--tab-h) + 1px);
+  box-sizing: border-box;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: var(--tab-r) var(--tab-r) 0 0;
+  /* The light end of the dither gradient: the page's background color (the front card's). */
+  background: var(--front);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  appearance: none;
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* The dither gradient on the tabs of the cards behind the front one: dots in the color of the
+   cards behind (the dark end of the gradient; a mask from ditherTile.js) on the page's
+   background color (the light end, the tab's own background), light at the tab's outer edge
+   and getting denser towards the rectangle, until the dots fill the tab completely: its lower
+   end has exactly the color of the card's rectangle below it. (The cards further back are
+   darker as a whole, see --dim.) On the front card it fades away, leaving the plain
+   background color. */
+.tab::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-color: var(--back);
+  -webkit-mask: var(--dither-tab) left top / calc(4 * var(--dither-cell)) var(--tab-h) repeat-x;
+  mask: var(--dither-tab) left top / calc(4 * var(--dither-cell)) var(--tab-h) repeat-x;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.slot[data-front] .tab::before {
+  opacity: 0;
+}
+
+
+
+.body {
+  position: absolute;
+  z-index: 1;
+  top: var(--tab-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  --body-pad: clamp(1.25rem, 2.4vw, 2.25rem);
+  padding: var(--body-pad);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--card-r);
+  /* The tabs share the whole width, so a tab always reaches the rectangle's left and right edge
+     above it (the first and the last one): its top corners are square, and the tabs close off
+     flush with it. */
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  background: var(--fill);
+  pointer-events: auto;
+}
+
+.slot[data-front] .body {
+  cursor: pointer;
+}
+
+.slot[data-dragging] .body {
+  cursor: grabbing;
+}
+
+.body:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* The text is centered on the card, in the band between the top edge and the picture (which
+   takes the lower 60%): horizontally, and vertically in the upper 40%. A text taller than
+   the band grows downwards over the picture. */
+.copy {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  align-items: center;
+  box-sizing: border-box;
+  width: min(40rem, 100%);
+  min-height: 40%;
+  /* Little room above and below, so that the text fits the band on common screens. */
+  padding: 0.5rem var(--body-pad);
+  transform: translateX(-50%);
+  text-align: center;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.pill {
+  padding: 0.35em 0.75em;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-accent);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.2rem + 2.4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.summary {
+  margin: 0;
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  line-height: 1.4;
+  text-wrap: pretty;
+  color: color-mix(in srgb, var(--color-text) 85%, transparent);
+}
+
+/* The picture fills the lower 60% of the rectangle (whole, or cropped to fill it, see
+   `coverFit` in project.md). The lower 30% of the rectangle are covered by a gradient
+   from the card's own color (at the bottom) to transparent, so that the picture fades into
+   the card. The text (.copy) is above both. */
+.cover {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.fade {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 30%;
+  background: linear-gradient(to top, var(--fill), color-mix(in srgb, var(--fill) 0%, transparent));
+  pointer-events: none;
+}
+
+.badge {
+  position: absolute;
+  z-index: 2;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--color-bg);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--color-text) 65%, transparent);
+}
+
+/* The side layout (phones), see .side. */
+.side .slot {
+  right: auto;
+  /* The front card is the left-most one, its right edge is --reserve in from the right. */
+  width: calc(100% - var(--reserve, 0px));
+  height: 100%;
+}
+
+.side .tab {
+  top: calc(var(--col) * var(--tab-pitch));
+  right: 0;
+  left: auto;
+  width: calc(var(--tab-h) + 1px);
+  height: var(--tab-len);
+  border: 1px solid var(--line);
+  border-left: 0;
+  border-radius: 0 var(--tab-r) var(--tab-r) 0;
+}
+
+.side .body {
+  top: 0;
+  right: var(--tab-h);
+  left: 0;
+  border-radius: var(--card-r);
+  /* The tabs fill the column on its right edge from the top to the bottom: those corners are square. */
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+
+/* Smaller type on phones, so that the text fits the band above the picture. */
+.side .copy {
+  gap: var(--space-2);
+}
+
+.side .title {
+  font-size: 1.75rem;
+}
+
+.side .summary {
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+
+/* (The dither tile for a column of tabs: the gradient runs from the right edge to the left.) */
+.side .tab::before {
+  -webkit-mask: var(--dither-tab) left top / var(--tab-h) calc(4 * var(--dither-cell)) repeat-y;
+  mask: var(--dither-tab) left top / var(--tab-h) calc(4 * var(--dither-cell)) repeat-y;
+}

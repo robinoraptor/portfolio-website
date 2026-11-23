@@ -6,12 +6,19 @@
 # The line under the heading.
 intro: Selected work on hardware, prototypes and research.
 
-# The buttons that show and hide the projects that are not featured.
-# {count} becomes how many there are.
-showAll: Show all projects (+{count})
-showLess: Show fewer
+# The filter (a dropdown next to the heading): its label for screen readers, the two
+# standard entries (the featured projects, all projects) and the heading over the
+# categories. Which categories are offered: the ones in `categories` below that at least
+# one project has (as its `category` or in its `tags`).
+filter:
+  label: Filter projects
+  featured: Featured
+  all: All projects
+  categories: Categories
 
-# What screen readers announce for a card ({title} becomes the project's title).
+# What screen readers announce for the front card, and for the tab of a card behind it
+# ({title} becomes the project's title).
+showProject: "Show project: {title}"
 openLabel: "Open project: {title}"
 
 # The close button of a project's window (screen reader label).
@@ -53,9 +60,12 @@ radar:
 # The badge on a card marked `soon: true`.
 soon: Coming soon
 
-# The label for each `category` in a project's project.md (not on the cards
-# themselves; for the project's window and filters).
+# The categories: the label of each key (a project's `category`, and the entries of its
+# `tags`). The `category` is also the small label on the project's card. The order here is
+# the order in the dropdown.
 categories:
   hardware: Hardware
   research: Research
+  assistive: Assistive tech
+  interaction: Human-machine
 ---

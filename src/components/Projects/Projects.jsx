@@ -1,134 +1,84 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useMemo, useRef, useState } from 'react'
 import { getProjects } from '../../content/projects'
 import { useLanguage } from '../../context/LanguageContext'
-import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion'
-import { ProjectCard } from './ProjectCard'
 import { ProjectDialog } from './ProjectDialog'
+import { ProjectFilter } from './ProjectFilter'
+import { ProjectStack } from './ProjectStack'
 import styles from './Projects.module.css'
 
 // The projects come from the folders in src/content/projects/ (see the README
-// there). The featured ones are shown right away; the rest sit behind a button
-// that unfolds them below, on the same page.
+// there). They are a pile of folder cards (ProjectStack); the dropdown next to the heading
+// decides which of them are in it: the featured ones at first, all of them, or one
+// category. The section is as tall as the screen; when it scrolls into view the cards of the
+// stack move in from below, one after another, and out again when you scroll back up.
 export function Projects() {
   const { t, language } = useLanguage()
-  const reducedMotion = usePrefersReducedMotion()
-  const [expanded, setExpanded] = useState(false)
+  const [filter, setFilter] = useState('featured')
   // The project whose window is open (its folder name; the project itself is looked
-  // up in the current language, so the window follows a language switch).
+  // up in the current language, so the window follows a language switch) and whether it
+  // was opened with the keyboard.
   const [opened, setOpened] = useState(null)
-  // After a window that was opened with the pointer, its card is rebuilt: some browsers
-  // (Safari) otherwise keep it in its hover and focus state (orange outline, description
-  // out) because they get no pointer-leave while the window covers the page.
-  const [rebuilt, setRebuilt] = useState({})
-  const extraRef = useRef(null)
-  const firstRun = useRef(true)
+  const trackRef = useRef(null)
 
-  const { all, featured, more } = useMemo(() => {
+  // The projects with the featured ones first (the cards keep this order, so the tabs do
+  // too); `matches` says which belong to a filter.
+  const { ordered, featuredCount } = useMemo(() => {
     const projects = getProjects(language)
-    return {
-      all: projects,
-      featured: projects.filter((project) => project.featured),
-      more: projects.filter((project) => !project.featured),
-    }
+    const featured = projects.filter((project) => project.featured)
+    // Without any featured project the first three count as featured.
+    const first = featured.length ? featured : projects.slice(0, 3)
+    return { ordered: [...first, ...projects.filter((project) => !first.includes(project))], featuredCount: first.length }
   }, [language])
-  const openProject = all.find((project) => project.slug === opened?.slug)
 
-  // Unfold / fold the extra projects.
-  useEffect(() => {
-    const extra = extraRef.current
-    if (!extra) return undefined
-    if (firstRun.current) {
-      firstRun.current = false
-      return undefined
-    }
-    const cards = extra.querySelectorAll('[data-card]')
-    gsap.killTweensOf([extra, ...cards])
-    if (reducedMotion) {
-      gsap.set(extra, { height: expanded ? 'auto' : 0, visibility: expanded ? 'visible' : 'hidden' })
-      gsap.set(cards, { clearProps: 'all' })
-      ScrollTrigger.refresh()
-      return undefined
-    }
-    if (expanded) {
-      gsap.set(extra, { visibility: 'visible' })
-      gsap.to(extra, { height: 'auto', duration: 0.7, ease: 'power3.out', onComplete: () => ScrollTrigger.refresh() })
-      gsap.fromTo(
-        cards,
-        { y: 32, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, stagger: 0.08, delay: 0.1, ease: 'power3.out', clearProps: 'transform,opacity' },
-      )
-    } else {
-      gsap.to(extra, {
-        height: 0,
-        duration: 0.5,
-        ease: 'power3.inOut',
-        onComplete: () => {
-          gsap.set(extra, { visibility: 'hidden' })
-          ScrollTrigger.refresh()
-        },
-      })
-    }
-    return undefined
-  }, [expanded, reducedMotion])
+  const matches = (project, key) =>
+    key === 'all' || project.category === key || project.tags.includes(key)
+  const indicesFor = (key) =>
+    key === 'featured'
+      ? ordered.slice(0, featuredCount).map((_, index) => index)
+      : ordered.flatMap((project, index) => (matches(project, key) ? [index] : []))
 
-  const list = (projects, extra = false) => (
-    <ul className={styles.grid}>
-      {projects.map((project) => (
-        <li key={`${project.slug}-${rebuilt[project.slug] ?? 0}`} data-card={extra ? '' : undefined}>
-          <ProjectCard
-            project={project}
-            onSelect={(chosen, { byKeyboard }) => setOpened({ slug: chosen.slug, byKeyboard })}
-          />
-        </li>
-      ))}
-    </ul>
-  )
+  const standard = [
+    { value: 'featured', label: t.projects.filter.featured, count: featuredCount },
+    { value: 'all', label: t.projects.filter.all, count: ordered.length },
+  ]
+  // The categories of the filter: those in projects.md that at least one project has.
+  const categories = Object.entries(t.projects.categories ?? {})
+    .map(([value, label]) => ({ value, label, count: indicesFor(value).length }))
+    .filter((option) => option.count > 0)
+  // A filter that no longer exists (after a content change) falls back to the featured ones.
+  const current = [...standard, ...categories].some((option) => option.value === filter) ? filter : 'featured'
+  const visible = indicesFor(current)
+  const openProject = ordered.find((project) => project.slug === opened?.slug)
 
   return (
     <section id="projects" className={styles.projects} aria-label={t.nav.projects}>
-      <header className={styles.header}>
-        <h2 className={styles.heading}>{t.nav.projects}</h2>
-        {t.projects.intro && <p className={styles.intro}>{t.projects.intro}</p>}
-      </header>
+      {/* The first cards move in once this element has scrolled into view (ProjectStack). */}
+      <div ref={trackRef} className={styles.track}>
+        <div className={styles.stage}>
+          <header className={styles.header}>
+            <div>
+              <h2 className={styles.heading}>{t.nav.projects}</h2>
+              {t.projects.intro && <p className={styles.intro}>{t.projects.intro}</p>}
+            </div>
+            <ProjectFilter value={current} onChange={setFilter} standard={standard} categories={categories} />
+          </header>
 
-      {list(featured)}
-
-      {more.length > 0 && (
-        <>
-          {/* Collapsed: no height, hidden, and not focusable (inert). */}
-          <div
-            id="projects-more"
-            ref={extraRef}
-            className={styles.extra}
-            style={{ height: 0, visibility: 'hidden' }}
-            inert={!expanded}
-          >
-            <div className={styles.extraInner}>{list(more, true)}</div>
-          </div>
-          <div className={styles.moreRow}>
-            <button
-              type="button"
-              className={styles.more}
-              aria-expanded={expanded}
-              aria-controls="projects-more"
-              onClick={() => setExpanded((open) => !open)}
-            >
-              <span aria-hidden="true">{expanded ? '−' : '+'}</span>
-              {expanded ? t.projects.showLess : t.projects.showAll.replace('{count}', String(more.length))}
-            </button>
-          </div>
-        </>
-      )}
+          <ProjectStack
+            projects={ordered}
+            visible={visible}
+            trackRef={trackRef}
+            onOpen={(project, byKeyboard) => setOpened({ slug: project.slug, byKeyboard })}
+          />
+        </div>
+      </div>
 
       {openProject && (
         <ProjectDialog
           project={openProject}
           onClose={() => {
-            // With the keyboard the focus goes back to the card (the dialog does that);
-            // with the pointer the card is rebuilt, see above.
-            if (!opened.byKeyboard) setRebuilt((state) => ({ ...state, [opened.slug]: (state[opened.slug] ?? 0) + 1 }))
+            // The window gives the focus back to the card. After a click the card should not
+            // show a focus ring for that, so it is let go (after the keyboard it keeps it).
+            if (!opened.byKeyboard) document.activeElement?.blur?.()
             setOpened(null)
           }}
         />

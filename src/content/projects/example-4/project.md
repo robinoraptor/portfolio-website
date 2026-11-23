@@ -1,15 +1,13 @@
 ---
 # Placeholder project: delete this folder when you add your own. See ../README.md.
 category: hardware
+tags: [assistive]
 order: 4
 featured: false
 year: 2024
-cover: cover.svg
-coverLight: cover-light.svg
+cover: cover.webp
 card:
-  imageWidth: 200
-  imagePosition: flow
-  fadeBottom: false
+  background: "#ffffff"       # the plain background of cover.webp
 links:
   - type: github
     url: https://github.com/

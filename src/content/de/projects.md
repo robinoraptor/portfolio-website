@@ -6,12 +6,19 @@
 # Die Zeile unter der Überschrift.
 intro: Ausgewählte Arbeiten zu Hardware, Prototypen und Forschung.
 
-# Die Buttons, die die Projekte ein- und ausblenden, die nicht hervorgehoben sind.
-# {count} wird zu ihrer Anzahl.
-showAll: Alle Projekte anzeigen (+{count})
-showLess: Weniger anzeigen
+# Der Filter (ein Dropdown neben der Überschrift): sein Label für Screenreader, die zwei
+# Standardeinträge (die hervorgehobenen Projekte, alle Projekte) und die Überschrift über
+# den Kategorien. Welche Kategorien angeboten werden: die unten in `categories`, die
+# mindestens ein Projekt hat (als `category` oder in seinen `tags`).
+filter:
+  label: Projekte filtern
+  featured: Ausgewählte
+  all: Alle Projekte
+  categories: Kategorien
 
-# Was Screenreader für eine Karte ansagen ({title} wird zum Titel des Projekts).
+# Was Screenreader für die vorderste Karte und für den Tab einer Karte dahinter
+# ansagen ({title} wird zum Titel des Projekts).
+showProject: "Projekt anzeigen: {title}"
 openLabel: "Projekt öffnen: {title}"
 
 # Der Schließen-Button des Projektfensters (Label für Screenreader).
@@ -53,9 +60,12 @@ radar:
 # Das Abzeichen auf einer Karte mit `soon: true`.
 soon: Demnächst
 
-# Das Label für jede `category` in der project.md eines Projekts (nicht auf den
-# Karten selbst; für das Projektfenster und Filter).
+# Die Kategorien: das Label jedes Schlüssels (die `category` eines Projekts und die Einträge
+# seiner `tags`). Die `category` ist auch das kleine Label auf der Karte des Projekts. Die
+# Reihenfolge hier ist die Reihenfolge im Dropdown.
 categories:
   hardware: Hardware
   research: Forschung
+  assistive: Assistive Technologie
+  interaction: Mensch-Maschine
 ---

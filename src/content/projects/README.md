@@ -27,13 +27,14 @@ Delete a project by deleting its folder. The `example-…` folders are placehold
 
 | key | what it is |
 | --- | --- |
-| `category` | `hardware` or `research` (or anything; the label is in `en/projects.md`) |
+| `category` | the project's main category (`hardware`, `research`, `assistive`, `interaction`, or any key from `categories` in `en/projects.md`); also the small label on the card |
+| `tags` | optional: more categories the project belongs to, e.g. `[interaction, assistive]`; with `category` they are what the dropdown above the cards filters by |
 | `order` | a number, smaller comes first |
-| `featured` | `true`: shown right away. Everything else is behind "Show all projects". |
+| `featured` | `true`: part of the dropdown entry "Featured", which is what is shown at first. The other entries of the dropdown are "All projects" and one per category. |
 | `year` | shown on the card |
-| `cover` | file name of the picture on the card |
-| `coverLight` | optional: a different picture for light mode (`cover` is then used for dark mode) |
-| `card` | how the picture sits on the card: `imageWidth` (px), `imagePosition` (`flow` under the name, `bottom` hanging out of the bottom edge, `center` centered in the card below the name), `imageOffset` (`x` and `y` in px, to nudge a picture whose object is not in the middle of its canvas), `fadeBottom` (`true`/`false`) and `background` and `backgroundLight` (a color such as `"#1a1a1a"`: for a picture with its own plain background instead of a transparent one, the card takes that color in the dark / light theme, so no rectangle shows) |
+| `cover` | file name of the picture on the card: it takes the lower 60% of the card, and the lower 30% of the card fade from the card's color to transparent over it (the title and summary are above it) |
+| `coverLight` | optional: a different picture for light mode (`cover` is then used for dark mode). One picture is enough: it is used in both themes, unchanged (see `card.background` below). |
+| `card` | optional: `coverFit` (`cover` crops the picture so that it fills its part of the card, otherwise it is shown whole), `coverPosition` (which part stays in view when it is cropped: `center` by default, or `bottom`, `top`, `left`, ...), `background` (a color such as `"#ffffff"`): the plain background color of the `cover` picture, if it has one instead of a transparent one. In the theme that suits that background (a light picture in the light theme, a dark one in the dark theme) the picture is blended into the card so that no rectangle shows. In the other theme the picture is shown exactly as it is, unchanged: a light picture then keeps its light background on the dark card. `backgroundLight` is the background color of `coverLight`, if there is one. Pictures with a transparent background need nothing and look right in both themes. |
 | `soon` | `true`: "Coming soon" badge, the card cannot be opened |
 | `links` | list of `type` + `url` (e.g. `github`, `paper`); the label is in `en.md` / `de.md` |
 | `tools` | list of tools and technologies. Each is a name (`- KiCad`) or, to add a logo and a link, `name` + `icon` (an SVG file in the project folder or in `src/content/tools/`) + `url` (the tool's homepage: the chip becomes a link) + `mono: true` (draw the icon in the text color; for one-color logos). What is missing is taken from the shared list `src/content/tools/tools.md`, where tools used in several projects are defined once. |
@@ -42,7 +43,7 @@ Delete a project by deleting its folder. The `example-…` folders are placehold
 | `model` | optional: file name of a 3D model |
 | `modelView` | optional: how the model is first seen: `elevation` (degrees above the horizon, default `auto`: a flat object such as a keyboard is seen from higher up, a tall one from nearly level) and `azimuth` (degrees around the model, 0 = from the front). The model is always scaled to fill the container, whatever its size. |
 
-On the page, featured projects come first (by `order`), the others follow.
+On the page the projects are a pile of folder cards. All cards lie on top of each other, the front one has the page's background color and only the (darker) tabs of the others show. The dropdown next to the heading decides which projects are in the pile: the featured ones (by `order`) at first, or all of them, or one category. Cards that drop out sink away, new ones slide in. Each card shows the title and summary, centered, above its cover picture (the cover takes the lower 60% of the card); the tabs along the top are one per project, in this order, all in one row.
 
 ## en.md / de.md (one per language)
 

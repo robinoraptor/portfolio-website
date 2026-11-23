@@ -1,6 +1,6 @@
 ---
 title: Example project five
-summary: A placeholder. This short text appears when you hover over the card; replace it in this project's en.md.
+summary: A placeholder. This short text appears on the card; replace it in this project's en.md.
 coverAlt: A simple placeholder illustration
 links:
   github: Code on GitHub

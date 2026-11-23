@@ -1,20 +1,15 @@
 ---
 # Placeholder project: delete this folder when you add your own. See ../README.md.
 category: hardware
+tags: [interaction]
 order: 1
 featured: true
 year: 2025
 cover: cover.webp
-coverLight: cover-light.webp
 card:
-  imageWidth: 560
-  imagePosition: center
-  imageOffset:
-    x: 11
-    y: -5
-  fadeBottom: false
-  background: "#1a1a1a"       # the plain background of cover.webp
-  backgroundLight: "#eeeeee"  # ... and of cover-light.webp
+  coverFit: cover
+  coverPosition: bottom      # these pictures have the keyboard at their lower edge: keep that in view          # the picture fills its part of the card (cropped); without it it is shown whole
+  background: "#ffffff"       # the plain background of cover.webp (it is flipped in the dark theme)
 links:
   - type: github
     url: https://github.com/

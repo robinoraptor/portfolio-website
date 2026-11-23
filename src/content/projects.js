@@ -117,6 +117,8 @@ function build(language) {
       return {
         slug,
         category: shared.category ?? '',
+        // More categories the project belongs to (for the filter).
+        tags: asList(shared.tags).map(String),
         order: Number(shared.order ?? 999),
         featured: shared.featured === true,
         year: shared.year ?? '',
@@ -129,16 +131,15 @@ function build(language) {
           label: lang.links?.[link.type] ?? link.type,
         })),
         soon: shared.soon === true,
+        // The fill of the project's card, when its picture has a plain background of its own
+        // (instead of a transparent one): the card takes that color, per theme.
         card: {
-          imageWidth: Number(shared.card?.imageWidth ?? 200),
-          imagePosition: ['bottom', 'center'].includes(shared.card?.imagePosition) ? shared.card.imagePosition : 'flow',
-          // Nudge the picture (px), e.g. when the object is not exactly in its middle.
-          imageOffset: { x: Number(shared.card?.imageOffset?.x ?? 0), y: Number(shared.card?.imageOffset?.y ?? 0) },
-          fadeBottom: shared.card?.fadeBottom === true,
-          // The picture has its own plain background (not transparent): the card takes
-          // that color (per theme), so no rectangle shows.
           background: shared.card?.background ? String(shared.card.background) : '',
           backgroundLight: shared.card?.backgroundLight ? String(shared.card.backgroundLight) : '',
+          // How the cover fills its part of the card: whole (`contain`) or cropped to fill it (`cover`).
+          coverFit: shared.card?.coverFit === 'cover' ? 'cover' : 'contain',
+          // Which part of the picture stays in view when it is cropped (`center`, `bottom`, `left top`, ...).
+          coverPosition: /^[a-z0-9% ]+$/i.test(String(shared.card?.coverPosition ?? '')) ? String(shared.card.coverPosition) : 'center',
         },
         cover: picture(shared.cover),
         coverLight: picture(shared.coverLight),

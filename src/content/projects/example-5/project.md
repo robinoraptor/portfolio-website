@@ -1,15 +1,12 @@
 ---
 # Placeholder project: delete this folder when you add your own. See ../README.md.
 category: research
+tags: [interaction]
 order: 5
 featured: false
 year: 2023
 cover: cover.svg
 coverLight: cover-light.svg
-card:
-  imageWidth: 200
-  imagePosition: flow
-  fadeBottom: false
 links:
   - type: github
     url: https://github.com/

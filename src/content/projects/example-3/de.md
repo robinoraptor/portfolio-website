@@ -1,7 +1,7 @@
 ---
 title: Beispielprojekt drei
-summary: Ein Platzhalter. Dieser kurze Text erscheint beim Überfahren der Karte; ersetze ihn in der de.md dieses Projekts.
-coverAlt: Eine einfache Platzhalter-Illustration
+summary: Ein Platzhalter. Dieser kurze Text erscheint auf der Karte; ersetze ihn in der de.md dieses Projekts.
+coverAlt: Rendering einer kompakten Tastatur mit weißen und orangen Tasten in der Frontansicht
 links:
   github: Code auf GitHub
 gallery:

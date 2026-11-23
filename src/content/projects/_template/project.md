@@ -1,15 +1,18 @@
 ---
 # What is the same in every language. See ../README.md for all keys.
-category: hardware        # hardware | research
+category: hardware        # hardware | research | assistive | interaction (the main one; the label on the card)
+# tags: [interaction]     # more categories the project belongs to (for the filter)
 order: 10                 # smaller comes first
-featured: false           # true = shown right away, false = behind "Show all projects"
+featured: false           # true = part of the "Featured" entry of the filter, which is what is shown first
 year: 2025
 cover: cover.svg          # the picture on the card (a file in this folder)
-# coverLight: cover-light.webp   # optional: a different one for light mode (cover is then for dark mode)
-card:                     # how the picture sits on the card (all optional)
-  imageWidth: 200         # in px
-  imagePosition: flow     # flow = under the name | bottom = hangs out of the bottom edge, centered
-  fadeBottom: false       # true = the picture fades into the card at the bottom
+# coverLight: cover-light.webp   # optional: a different one for light mode (cover is then for dark mode); one picture is enough
+# card:
+#   coverFit: cover          # the picture fills its part of the card (cropped); without it it is shown whole
+#   coverPosition: bottom    # which part stays in view when it is cropped (default: center)
+#   # for a cover picture with a plain background of its own (not transparent):
+#   background: "#ffffff"       # that background color: the picture is blended into the card in the theme that suits it, and shown unchanged in the other
+#   # backgroundLight: "#eeeeee"  # only with a coverLight picture: its background color
 # soon: true              # shows a "Coming soon" badge; the card cannot be opened
 links:
   - type: github

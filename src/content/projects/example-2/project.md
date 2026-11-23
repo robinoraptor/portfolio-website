@@ -1,15 +1,15 @@
 ---
 # Placeholder project: delete this folder when you add your own. See ../README.md.
 category: hardware
+tags: [interaction]
 order: 2
 featured: true
 year: 2025
-cover: cover.svg
-coverLight: cover-light.svg
+cover: cover.webp
 card:
-  imageWidth: 200
-  imagePosition: flow
-  fadeBottom: false
+  coverFit: cover
+  coverPosition: bottom      # these pictures have the keyboard at their lower edge: keep that in view
+  background: "#ffffff"       # the plain background of cover.webp
 links:
   - type: github
     url: https://github.com/

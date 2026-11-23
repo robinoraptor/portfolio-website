@@ -1,0 +1,142 @@
+/* The project filter (a Base UI Select). The trigger is the same pill as the other buttons of
+   the page; the list is a small card with the card border and radius. */
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 15rem;
+  padding: 0.8rem 1.25rem 0.8rem 1.5rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 30%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text);
+  font-family: var(--font-accent);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.trigger:hover,
+.trigger[data-popup-open] {
+  border-color: var(--color-accent);
+}
+
+.trigger:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.value {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+}
+
+.chevron,
+.check {
+  display: block;
+  width: 1.1rem;
+  height: 1.1rem;
+  background-color: currentColor;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.chevron {
+  transition: transform 0.25s ease;
+}
+
+.trigger[data-popup-open] .chevron {
+  transform: rotate(180deg);
+}
+
+.positioner {
+  z-index: 50;
+}
+
+.popup {
+  min-width: var(--anchor-width);
+  box-sizing: border-box;
+  padding: 0.4rem;
+  border: 1px solid color-mix(in srgb, var(--color-text) 16%, transparent);
+  border-radius: 1.25rem;
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 1rem 2.5rem -1rem color-mix(in srgb, var(--color-text) 45%, transparent);
+  transform-origin: var(--transform-origin);
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+
+.popup[data-starting-style],
+.popup[data-ending-style] {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.98);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: var(--available-height);
+  overflow-y: auto;
+  outline: none;
+}
+
+.groupLabel {
+  padding: 0.75rem 0.9rem 0.35rem;
+  margin-top: 0.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-text) 12%, transparent);
+  font-family: var(--font-accent);
+  font-size: 0.65rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-text) 55%, transparent);
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 1.1rem 1fr;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+
+.item[data-highlighted] {
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.indicator {
+  display: grid;
+  place-items: center;
+  grid-column: 1;
+  color: var(--color-accent);
+}
+
+.text {
+  grid-column: 2;
+}
+
+@media (max-width: 700px) {
+  .trigger {
+    width: 100%;
+  }
+}

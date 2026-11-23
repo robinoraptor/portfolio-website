@@ -1,7 +1,7 @@
 ---
 title: Example project two
-summary: A placeholder. This short text appears when you hover over the card; replace it in this project's en.md.
-coverAlt: A simple placeholder illustration
+summary: A placeholder. This short text appears on the card; replace it in this project's en.md.
+coverAlt: Line drawing of a compact keyboard seen from the front
 links:
   github: Code on GitHub
 gallery:
